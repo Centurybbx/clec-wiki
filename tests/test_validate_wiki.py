@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -97,15 +98,26 @@ passages = {
     "d2": ("w1", "another value"),
     "d3": ("w2", "wrong work"),
     "d4": ("w1", "something else"),
+    "d5": ("w1", "中文  引用，含标点。"),
 }
 if doc not in passages:
     print("unknown passage", file=sys.stderr)
     sys.exit(4)
 work, body = passages[doc]
-print(json.dumps({"passages": [{"passage": {"doc_id": doc, "work_id": work, "body": body}}]}))
+payload = {"passages": [{"passage": {"doc_id": doc, "work_id": work, "body": body}}]}
+sys.stdout.buffer.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
 ''',
         encoding="utf-8",
     )
+    if os.name == "nt":
+        # Windows cannot execute a shebang Python script directly; use a batch
+        # launcher that runs it with the current interpreter.
+        launcher = tmp_path / "fake_clec.cmd"
+        launcher.write_text(
+            f'@"{sys.executable}" "{script}" %*\r\n',
+            encoding="utf-8",
+        )
+        return launcher
     script.chmod(0o755)
     return script
 
@@ -306,6 +318,8 @@ def test_check_paths_cli(tmp_path: Path) -> None:
         [sys.executable, str(SCRIPT), "--check-paths", str(wiki), str(notes)],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert ok.returncode == 0, ok.stderr
     assert "isolated" in ok.stdout
@@ -314,6 +328,8 @@ def test_check_paths_cli(tmp_path: Path) -> None:
         [sys.executable, str(SCRIPT), "--check-paths", str(wiki), str(wiki)],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert bad.returncode == 1
     assert "FAIL" in bad.stderr
@@ -343,6 +359,21 @@ def test_verify_clec_quote_mismatch(tmp_path: Path) -> None:
     errors, verified = vw.verify_evidence_with_clec(root, fake)
     assert verified == 0
     assert any("quote not found" in error for error in errors)
+
+
+def test_verify_clec_utf8_quote(tmp_path: Path) -> None:
+    # Regression test: clec emits UTF-8 JSON, which must not be decoded with
+    # the OS locale codec (e.g. cp1252 on Windows).
+    evidence = '''evidence:
+  - id: E1
+    work_id: w1
+    doc_id: d5
+    quote: "中文 引用，含标点。"'''
+    root = make_wiki(tmp_path, evidence=evidence)
+    fake = make_fake_clec(tmp_path)
+    errors, verified = vw.verify_evidence_with_clec(root, fake)
+    assert errors == []
+    assert verified == 1
 
 
 def test_verify_clec_work_id_mismatch(tmp_path: Path) -> None:
@@ -409,6 +440,8 @@ def test_verify_clec_cli_success(tmp_path: Path) -> None:
         ],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert result.returncode == 0, result.stderr
     assert "verified with clec" in result.stdout
@@ -434,6 +467,8 @@ def test_verify_clec_cli_failure(tmp_path: Path) -> None:
         ],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert result.returncode == 1
     assert "quote not found" in result.stderr

@@ -711,6 +711,8 @@ def _read_clec_doc(
             [clec, "read", doc_id, "--json"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=60,
         )
     except FileNotFoundError:
