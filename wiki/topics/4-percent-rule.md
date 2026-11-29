@@ -1,6 +1,6 @@
 ---
 id: 4-percent-rule
-last_verified_pack: "2026-11-24"
+last_verified_pack: "2026-11-29.1"
 coverage: "2018-11-12 – 2026-07-04"
 updated_at: 2026-11-29
 ---
@@ -206,7 +206,7 @@ evidence:
     quote: "把總資產 4100 萬乘以一個相對保守的 3% 提領率"
   - id: E10
     work_id: kb-zh-asset-allocation-現金是空氣
-    doc_id: p_kb-zh-asset-allocation-現金是空氣_su_6361c614_0006
+    doc_id: p_kb-zh-asset-allocation-現金是空氣_su_6361c614_0005
     quote: "退休要從資產提取多少，決定你選哪一檔："
   - id: E11
     work_id: kb-zh-qa-質押提領比例能不能隨資產提高

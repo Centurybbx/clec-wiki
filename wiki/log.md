@@ -4,7 +4,7 @@
 
 ## 2026-11-29 — 首个公开版本
 
-- **语料包**：`clec` pack `2026-11-24`（`clec stats` 的 `pack_version`；`built_at` 为 `2026-11-24T05:28:34Z`）。
+- **语料包**：`clec` pack `2026-11-29.1`（`clec stats` 的 `pack_version`；`built_at` 为 `2026-11-29T15:49:17Z`；首个公开版本基于 `2026-11-24`）。
 - **公开页面**：[4% 提领法则的演变与边界（2018–2026）](topics/4-percent-rule.md)。
 - **覆盖范围**：说话日期 2018-11-12 至 2026-07-04；13 条证据，覆盖 2018、2019、2021、2022、2025、2026 六个年份。
 - **证据来源**：`transcript`、`summary`、`qa` 三类 passage；所有 `work_id`、`doc_id`、`quote` 均由本地 `clec read <doc_id> --json` 回查。
