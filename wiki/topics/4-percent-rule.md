@@ -162,7 +162,7 @@ updated_at: 2026-11-29
 - **贡献者**：通过 Fork/PR 提交；新增或修改证据后运行 `python3 scripts/validate_wiki.py --verify-clec`。公开页面只放原创综合与最短逐字引用，不复制完整逐字稿，不写个人提问、持仓或可识别信息。
 - **免责声明**：本页为非官方学习整理，不构成投资、税务、法律或会计建议。`clec` 语料中的自动逐字稿与摘要未经逐字人工校对，关键数字与观点请回查原始出处。
 
-> **核验说明**：本页 13 条证据均由本地 `clec read <doc_id> --json` 回查，`last_verified_pack` 为 `2026-11-24`；日期、标题、`origin_url`、`work_id`、`doc_id` 与 `quote` 均取自 CLI 返回值。E1 的 `origin_url` 为空，已在正文标注为本地离线逐字稿。
+> **核验说明**：本页 13 条证据均由本地 `clec read <doc_id> --json` 回查，`last_verified_pack` 为 `2026-11-29.1`；日期、标题、`origin_url`、`work_id`、`doc_id` 与 `quote` 均取自 CLI 返回值。E1 的 `origin_url` 为空，已在正文标注为本地离线逐字稿。
 
 ## 证据与核验索引
 
