@@ -77,7 +77,7 @@ python3 scripts/validate_wiki.py --check-paths "$CLEC_WIKI_DIR" "$CLEC_NOTES_DIR
 
 ```sh
 python3 scripts/validate_wiki.py
-python3 scripts/validate_wiki.py --verify-clec --clec-bin /Users/century/.local/bin/clec
+python3 scripts/validate_wiki.py --verify-clec
 python3 -m pytest
 ```
 

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -44,8 +45,6 @@ FENCE_OPEN_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})\s*([^\s`]*)\s*$")
 FENCE_CLOSE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})\s*$")
 HEADING_RE = re.compile(r"^##[ \t]+证据与核验索引[ \t]*$", re.MULTILINE)
 NEXT_H2_RE = re.compile(r"^##[ \t]+\S", re.MULTILINE)
-
-DEFAULT_CLEc_FALLBACK = Path("/Users/century/.local/bin/clec")
 
 
 class ValidationError(ValueError):
@@ -368,30 +367,38 @@ def iter_markdown_files(wiki_dir: Path) -> Iterable[Path]:
     return sorted(path for path in wiki_dir.rglob("*.md") if path.is_file())
 
 
-def _link_target(raw: str) -> str | None:
+def _link_target(raw: str) -> tuple[str | None, str | None]:
     target = raw.strip()
     if not target:
-        return None
+        return None, None
     if target.startswith("<"):
         end = target.find(">")
         if end == -1:
-            return target
+            return target, None
         target = target[1:end]
     else:
         pieces = target.split()
         target = pieces[0] if pieces else ""
     target = target.strip("'\"")
     if not target or target.startswith("#"):
-        return None
-    if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
-        return None
+        return None, None
+    scheme_match = re.match(r"^([A-Za-z][A-Za-z0-9+.-]*):", target)
+    if scheme_match:
+        scheme = scheme_match.group(1).lower()
+        if scheme == "file":
+            return None, f"local file URI is not allowed in public wiki: {raw}"
+        return None, None
     if target.startswith("//"):
-        return None
-    return target
+        return None, None
+    return target, None
 
 
-def _check_link(source: Path, raw: str) -> tuple[str | None, Path | None]:
-    target = _link_target(raw)
+def _check_link(
+    source: Path, raw: str, repo_root: Path
+) -> tuple[str | None, Path | None]:
+    target, scheme_error = _link_target(raw)
+    if scheme_error:
+        return f"{source}: {scheme_error}", None
     if target is None:
         return None, None
     if target.startswith("/"):
@@ -399,7 +406,13 @@ def _check_link(source: Path, raw: str) -> tuple[str | None, Path | None]:
     path_part = unquote(target.split("#", 1)[0].split("?", 1)[0])
     if not path_part:
         return None, None
+    resolved_root = repo_root.resolve()
     candidate = (source.parent / path_part).resolve()
+    if not candidate.is_relative_to(resolved_root):
+        return (
+            f"{source}: relative link escapes public wiki checkout: {raw} -> {candidate}",
+            None,
+        )
     if not candidate.is_file():
         return f"{source}: broken relative link: {raw} -> {candidate}", None
     return None, candidate
@@ -413,6 +426,7 @@ def _wikilink_error(path: Path, text: str) -> list[str]:
 
 def check_index(wiki_dir: Path) -> list[str]:
     """Check index topic reachability, index link resolution and wikilinks."""
+    repo_root = wiki_dir.resolve().parent
     index = wiki_dir / "index.md"
     if not index.is_file():
         return [f"{index}: missing wiki/index.md"]
@@ -420,7 +434,7 @@ def check_index(wiki_dir: Path) -> list[str]:
     errors = _wikilink_error(index, text)
     linked: set[Path] = set()
     for raw in LINK_RE.findall(strip_fenced_code(text)):
-        error, resolved = _check_link(index, raw)
+        error, resolved = _check_link(index, raw, repo_root)
         if error:
             errors.append(error)
         if resolved is not None:
@@ -437,12 +451,13 @@ def check_index(wiki_dir: Path) -> list[str]:
 
 def check_relative_links(wiki_dir: Path) -> list[str]:
     """Check relative links and wikilinks in all wiki pages."""
+    repo_root = wiki_dir.resolve().parent
     errors: list[str] = []
     for path in iter_markdown_files(wiki_dir):
         text = _read_text(path)
         errors.extend(_wikilink_error(path, text))
         for raw in LINK_RE.findall(strip_fenced_code(text)):
-            error, _ = _check_link(path, raw)
+            error, _ = _check_link(path, raw, repo_root)
             if error:
                 errors.append(error)
     return errors
@@ -669,11 +684,12 @@ def normalize_ws(text: str) -> str:
 def resolve_clec_bin(clec_bin: str | Path | None = None) -> str:
     if clec_bin:
         return str(clec_bin)
+    env_bin = os.environ.get("CLEC_BIN", "").strip()
+    if env_bin:
+        return env_bin
     found = shutil.which("clec")
     if found:
         return found
-    if DEFAULT_CLEc_FALLBACK.is_file():
-        return str(DEFAULT_CLEc_FALLBACK)
     return "clec"
 
 
@@ -794,10 +810,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--clec-bin",
         default=None,
-        help=(
-            "Path to the clec executable (default: clec on PATH, then "
-            f"{DEFAULT_CLEc_FALLBACK})"
-        ),
+        help="Path to the clec executable (default: $CLEC_BIN or clec on PATH)",
     )
     return parser
 

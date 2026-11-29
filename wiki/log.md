@@ -9,7 +9,7 @@
 - **覆盖范围**：说话日期 2018-11-12 至 2026-07-04；13 条证据，覆盖 2018、2019、2021、2022、2025、2026 六个年份。
 - **证据来源**：`transcript`、`summary`、`qa` 三类 passage；所有 `work_id`、`doc_id`、`quote` 均由本地 `clec read <doc_id> --json` 回查。
 - **公开校验**：
-  - `python3 scripts/validate_wiki.py --verify-clec --clec-bin /Users/century/.local/bin/clec` 通过，13 条证据全部匹配。
+  - `python3 scripts/validate_wiki.py --verify-clec` 通过，13 条证据全部匹配。
   - `pytest` 通过（29 个测试）。
 - **已知缺口**：`clec stats` 的 `known_gaps` 提示 `ep-00176`、`ep-00260`、`ep-00295` 因严重语音转写幻觉被隔离剔除；自动逐字稿与网页摘要均未经逐字人工校对。本页不依赖这些隔离集。
 - **暂缓主题**：

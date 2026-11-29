@@ -437,3 +437,15 @@ def test_verify_clec_cli_failure(tmp_path: Path) -> None:
     )
     assert result.returncode == 1
     assert "quote not found" in result.stderr
+
+
+def test_rejects_relative_link_escaping_checkout_and_file_uri(tmp_path: Path) -> None:
+    outside = tmp_path / "secret.md"
+    outside.write_text("# private\n", encoding="utf-8")
+    root = make_wiki(
+        tmp_path / "repo",
+        body="Body [E1] [escape](../../../secret.md) and [local](file:///tmp/x.md)",
+    )
+    errors = vw.validate_wiki(root)
+    assert any("escapes public wiki checkout" in err for err in errors)
+    assert any("local file URI is not allowed" in err for err in errors)

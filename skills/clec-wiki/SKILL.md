@@ -93,7 +93,7 @@ evidence:
 提交前运行：
 
 ```sh
-python3 scripts/validate_wiki.py --verify-clec --clec-bin /Users/century/.local/bin/clec
+python3 scripts/validate_wiki.py --verify-clec
 ```
 
 ## 4. 写（Write）
