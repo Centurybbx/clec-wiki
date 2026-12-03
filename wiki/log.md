@@ -18,11 +18,12 @@
   - **退休现金流与十五年期现金池**：2026 年语料出现「现金流 ≠ 现金」的更新，需单独梳理其与 2025 年提领率口径的关系。
 - **下一步**：优先补 2020、2023、2024 年的提领率原话，确认 3% 口径在这些年份是否持续，以及 2026 年「期初定额」是否还有更早的铺垫。
 
-## 2026-12-03 — 语料包 2026-12-03.1 / .2 更新
+## 2026-12-03 — 语料包 2026-12-03.1 / .2 / .3 更新
 
-- **语料包**：`clec` pack `2026-12-03.2`（`built_at` 为 `2026-12-03T05:23:09Z`），基于 `2026-11-29.1`。
+- **语料包**：`clec` pack `2026-12-03.3`（`built_at` 为 `2026-12-03T05:35:21Z`），基于 `2026-11-29.1`。
 - **增量 `.1`**：新增 2026-11-30 至 2026-12-02 的 `talk-00049`、`talk-00050`、`talk-00051`（漫談 EP49–EP51），含 clectw 摘要与逐字稿、cfnavi 对应摘要；作品 +6，来源 +9，段落 +103。
 - **增量 `.2`**：补充 pCloud 公开教学资料全量 107 个文件（104 个文本提取成功、3 张图片跳过），含 `00584`–`00586` 周报简报、2026-11-29 更新的《新人的葵花寶典》、美國股市兩百年系列等；作品 +25，来源 +33，段落 +838。
+- **增量 `.3`**：为 pCloud 文档补充来源链接（pCloud 仅有文件夹级公开链接，无逐文件稳定 URL）；`origin_url` 覆盖率由 89.10% 提升到 97.85%，作品/段落总数不变。
 - **总量**：2,929 作品 / 5,496 来源 / 52,680 段落；`latest_date` 为 2026-12-02。
-- **复核**：`python3 scripts/validate_wiki.py --verify-clec` 通过，13 条证据全部匹配；本页 `last_verified_pack` 更新为 `2026-12-03.2`。4% 页覆盖范围与结论未变，未新增证据。
-- **发布**：[corpus-2026-12-03.1](https://github.com/Centurybbx/clec-corpus/releases/tag/corpus-2026-12-03.1)、[corpus-2026-12-03.2](https://github.com/Centurybbx/clec-corpus/releases/tag/corpus-2026-12-03.2)。
+- **复核**：`python3 scripts/validate_wiki.py --verify-clec` 通过，13 条证据全部匹配；本页 `last_verified_pack` 更新为 `2026-12-03.3`。4% 页覆盖范围与结论未变，未新增证据。
+- **发布**：[corpus-2026-12-03.1](https://github.com/Centurybbx/clec-corpus/releases/tag/corpus-2026-12-03.1)、[corpus-2026-12-03.2](https://github.com/Centurybbx/clec-corpus/releases/tag/corpus-2026-12-03.2)、[corpus-2026-12-03.3](https://github.com/Centurybbx/clec-corpus/releases/tag/corpus-2026-12-03.3)。
