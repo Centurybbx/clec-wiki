@@ -1,8 +1,8 @@
 ---
 id: 4-percent-rule
-last_verified_pack: "2026-12-03.3"
+last_verified_pack: "2026-12-06.1"
 coverage: "2018-11-12 – 2026-07-04"
-updated_at: 2026-12-03
+updated_at: 2026-12-06
 ---
 
 # 4% 提领法则的演变与边界（2018–2026）
