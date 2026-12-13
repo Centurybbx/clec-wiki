@@ -35,3 +35,12 @@
 - **总量**：2,934 作品 / 5,504 来源 / 52,820 段落；`latest_date` 为 2026-12-05。
 - **复核**：`python3 scripts/validate_wiki.py --verify-clec` 通过，13 条证据全部匹配；本页 `last_verified_pack` 更新为 `2026-12-06.1`。4% 页覆盖范围与结论未变，未新增证据。
 - **发布**：[corpus-2026-12-06.1](https://github.com/Centurybbx/clec-corpus/releases/tag/corpus-2026-12-06.1)。
+
+## 2026-12-13 — 语料包 2026-12-09.1 / 2026-12-13.1 更新
+
+- **语料包**：`clec` pack `2026-12-13.1`（`built_at` 为 `2026-12-13T07:03:31Z`），基于 `2026-12-09.1`。
+- **增量 `2026-12-09.1`**：新增漫談 EP54 `talk-00054`（2026-12-07，摘要 13 段 + 逐字稿 6 段）。作品 +1，来源 +2，段落 +19，`latest_date` 为 2026-12-07。
+- **增量 `2026-12-13.1`**：新增 clectw `ep-00588`（2026-12-12，摘要 56 段 + 逐字稿 50 段）、cfnavi `cj-054` 对应摘要（7 段）、clec168 `x-post-0100`~`0105`（71 段）与 `presentation-00586`/`00587`（5 + 2 段；`00584`/`00585` 与对应长篇合并，视频介绍页不入正文）。作品 +10，来源 +11，段落 +191。
+- **总量**：2,945 作品 / 5,517 来源 / 53,030 段落；`latest_date` 为 2026-12-12。
+- **复核**：`python3 scripts/validate_wiki.py --verify-clec` 通过，13 条证据全部匹配；本页 `last_verified_pack` 更新为 `2026-12-13.1`。4% 页覆盖范围与结论未变，未新增证据。
+- **发布**：[corpus-2026-12-09.1](https://github.com/Centurybbx/clec-corpus/releases/tag/corpus-2026-12-09.1)、[corpus-2026-12-13.1](https://github.com/Centurybbx/clec-corpus/releases/tag/corpus-2026-12-13.1)。
