@@ -106,9 +106,9 @@ python3 scripts/validate_wiki.py --verify-clec
 ```yaml
 ---
 id: 4-percent-rule
-last_verified_pack: "2026-12-13.1"
+last_verified_pack: "2026-12-15.1"
 coverage: "2018-11-12 – 2026-07-04"
-updated_at: 2026-12-13
+updated_at: 2026-12-17
 ---
 ```
 
